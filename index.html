@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Perpustakaan Digital SD Negeri Kapuk 01 Jakarta Barat — Pojok Baca Interaktif Gerakan Literasi Sekolah." />
+  <meta name="theme-color" content="#f59e0b" />
+
+  <title>Perpustakaan Digital — SD Negeri Kapuk 01</title>
+
+  <!-- Favicon Resmi Sekolah -->
+  <link rel="icon" type="image/png" href="logo-sdnapuk01.png" />
+  <link rel="shortcut icon" type="image/png" href="logo-sdnapuk01.png" />
+  <link rel="apple-touch-icon" href="logo-sdnapuk01.png" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Layar Pemuatan Awal sebelum Iframe GAS Tampil */
+    #loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      color: #1e293b;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .logo-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #f59e0b;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin: 16px auto 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .loader-subtitle {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .fallback-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background-color: #f59e0b;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .fallback-link.visible {
+      opacity: 1;
+    }
+
+    /* Frame Utama Aplikasi GAS */
+    #gas-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background-color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay Loading -->
+  <div id="loader-overlay">
+    <div class="logo-box">
+      <img src="logo-sdnapuk01.png" alt="Logo SD Negeri Kapuk 01" onerror="this.style.display='none'" />
+    </div>
+    <div class="loader-title">Perpustakaan Digital</div>
+    <div class="loader-subtitle">SD Negeri Kapuk 01 &bull; Jakarta Barat</div>
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="loader-subtitle">Membuka rak buku digital...</div>
+
+    <!-- Tautan cadangan muncul otomatis jika browser memblokir iframe pihak ketiga -->
+    <a
+      id="direct-link"
+      class="fallback-link"
+      href="https://script.google.com/macros/s/AKfycbyiev4yGDmAjkMmDLC5zLRcjvOFvpTVsQbxZJzkxklv-e7qthH-J_9pR4H0sGFcj6wbvg/exec"
+      rel="noopener noreferrer"
+    >
+      Buka Langsung Aplikasi
+    </a>
+  </div>
+
+  <!-- Iframe Google Apps Script -->
+  <iframe
+    id="gas-frame"
+    src="https://script.google.com/macros/s/AKfycbyiev4yGDmAjkMmDLC5zLRcjvOFvpTVsQbxZJzkxklv-e7qthH-J_9pR4H0sGFcj6wbvg/exec"
+    title="Perpustakaan Digital SD Negeri Kapuk 01"
+    allow="autoplay; fullscreen; clipboard-read; clipboard-write"
+    allowfullscreen
+  ></iframe>
+
+  <script>
+    (function () {
+      var iframe = document.getElementById('gas-frame');
+      var loader = document.getElementById('loader-overlay');
+      var directLink = document.getElementById('direct-link');
+
+      function hideLoader() {
+        if (loader && !loader.classList.contains('hidden')) {
+          loader.classList.add('hidden');
+        }
+      }
+
+      // Sembunyikan layar loading setelah iframe selesai dimuat
+      iframe.addEventListener('load', function () {
+        setTimeout(hideLoader, 350);
+      });
+
+      // Tampilkan tombol buka langsung jika pemuatan lebih dari 6 detik
+      setTimeout(function () {
+        if (directLink) directLink.classList.add('visible');
+      }, 6000);
+
+      // Pengaman maksimal 12 detik agar layar loading pasti terbuka
+      setTimeout(hideLoader, 12000);
+    })();
+  </script>
+</body>
+</html>
